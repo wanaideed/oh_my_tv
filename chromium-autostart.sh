@@ -6,6 +6,13 @@
 RES_X=$(sed -n '/^[[:blank:]]*SOFTWARE_CHROMIUM_RES_X=/{s/^[^=]*=//p;q}' /boot/dietpi.txt)
 RES_Y=$(sed -n '/^[[:blank:]]*SOFTWARE_CHROMIUM_RES_Y=/{s/^[^=]*=//p;q}' /boot/dietpi.txt)
 
+# Prefer the real screen size reported by the system, so the window always fills it
+FB_SIZE=$(cat /sys/class/graphics/fb0/virtual_size 2>/dev/null)
+if [ "$FB_SIZE" ]; then
+	RES_X=${FB_SIZE%,*}
+	RES_Y=${FB_SIZE#*,}
+fi
+
 # Command line switches: https://peter.sh/experiments/chromium-command-line-switches/
 # - Review and add custom flags in: /etc/chromium.d
 CHROMIUM_OPTS="--kiosk --window-size=${RES_X:-1280},${RES_Y:-720} --window-position=0,0"
@@ -16,7 +23,7 @@ CHROMIUM_OPTS="$CHROMIUM_OPTS --disable-restore-session-state --disable-translat
 CHROMIUM_OPTS="$CHROMIUM_OPTS --start-fullscreen --incognito --autoplay-policy=no-user-gesture-required"
 CHROMIUM_OPTS="$CHROMIUM_OPTS --disable-dev-shm-usage --disable-extensions --disable-plugins"
 CHROMIUM_OPTS="$CHROMIUM_OPTS --disable-sync --disable-background-networking --disable-default-apps"
-CHROMIUM_OPTS="$CHROMIUM_OPTS --disable-features=TranslateUI --renderer-process-limit=1"
+CHROMIUM_OPTS="$CHROMIUM_OPTS --disable-features=Translate,TranslateUI--renderer-process-limit=1"
 CHROMIUM_OPTS="$CHROMIUM_OPTS --js-flags=--max-old-space-size=128"
 
 # If you want tablet mode, uncomment the next line.
