@@ -16,10 +16,12 @@ prayer_data = load_prayer_times()
 def kiosk():
     bg_url = None
     if config.ENABLE_BACKGROUND_IMAGE:
-        bg_path = os.path.join(config.BACKGROUND_IMAGE_DIR, "background.png")
-        if os.path.exists(bg_path):
-            mtime = int(os.path.getmtime(bg_path))
-            bg_url = f"/static/content/background/background.png?v={mtime}"
+        for name in ("background.jpg", "background.png"):
+            bg_path = os.path.join(config.BACKGROUND_IMAGE_DIR, name)
+            if os.path.exists(bg_path):
+                mtime = int(os.path.getmtime(bg_path))
+                bg_url = f"/static/content/background/{name}?v={mtime}"
+                break
 
     return render_template("kiosk.html",
         musollah_name=config.MUSOLLAH_NAME,
