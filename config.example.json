@@ -1,0 +1,5 @@
+{
+  "manifest_url": "http://localhost:5001/version",
+  "network_wait_seconds": 30,
+  "slide_seconds": 10
+}

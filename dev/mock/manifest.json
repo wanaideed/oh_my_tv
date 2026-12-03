@@ -1,0 +1,8 @@
+{
+  "version": "1.0.0",
+  "posters": [
+    { "file": "s.png", "url": "/posters/s.png" },
+    { "file": "x.png", "url": "/posters/x.png" },
+    { "file": "z.png", "url": "/posters/z.png" }
+  ]
+}

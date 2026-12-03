@@ -7,7 +7,15 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-  <p id="version">version {{ version }}</p>
+  {% if posters %}
+  <div id="slides"><img alt=""><img alt=""></div>
+  <script>
+    var POSTERS = {{ posters|tojson }};
+    var SLIDE_SECONDS = {{ slide_seconds|tojson }};
+  </script>
   <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+  {% else %}
+  <p id="version">version {{ version }}</p>
+  {% endif %}
 </body>
 </html>
