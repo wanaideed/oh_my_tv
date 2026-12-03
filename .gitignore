@@ -7,6 +7,3 @@ config.json
 data/content.json
 data/posters/
 
-# Event posters are per-device content, not code
-static/content/events/*
-!static/content/events/.gitkeep
